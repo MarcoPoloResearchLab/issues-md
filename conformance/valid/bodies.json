@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "id": "F001",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Export the report as CSV",
+      "body": "Goal:\nAn accountant can open the report in a spreadsheet.\n\nRequirements:\n- Export the rows that the current filter shows.\n  - Keep the order of the rows.\n- Keep the column order of the page.\n\nDeliverables:\nThe export button and its help text.\n\nValidation:\n- `make test-export` passes."
+    },
+    {
+      "id": "F002",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Export the report as JSON",
+      "body": ""
+    }
+  ]
+}

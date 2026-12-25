@@ -1,0 +1,14 @@
+{
+  "issues": [
+    {
+      "id": "B001",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Restore the session after a page reload",
+      "body": ""
+    }
+  ]
+}

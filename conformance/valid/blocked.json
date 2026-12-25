@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "id": "F001",
+      "section": "Features",
+      "status": "blocked",
+      "priority": "P1",
+      "recurring": false,
+      "dependencies": [],
+      "title": "Send the report by email",
+      "body": "Goal:\nA manager receives the report each Monday.\n\nBlocked: the operator must select an email service."
+    },
+    {
+      "id": "F002",
+      "section": "Features",
+      "status": "blocked",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Export the report as PDF",
+      "body": "Blocked: the license of the PDF library is not approved."
+    }
+  ]
+}

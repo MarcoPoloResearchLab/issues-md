@@ -1,0 +1,40 @@
+{
+  "issues": [
+    {
+      "id": "B001",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show a sample issue on the help page",
+      "body": "```markdown\n## Features\n- [ ] [F001] This is not an issue\n```"
+    },
+    {
+      "id": "B002",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [
+        {
+          "reference": "B001@Billing",
+          "id": "B001",
+          "repositoryUrl": "https://github.com/example/billing"
+        }
+      ],
+      "title": "Close a long code fence",
+      "body": "````text\n```\n- [ ] [B003] This is not an issue\n```\n````"
+    },
+    {
+      "id": "B003",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Close a code fence of tildes",
+      "body": "~~~\n```\n~~~"
+    }
+  ]
+}

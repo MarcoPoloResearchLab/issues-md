@@ -1,0 +1,60 @@
+{
+  "issues": [
+    {
+      "id": "B001",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": "P0",
+      "recurring": false,
+      "dependencies": [],
+      "title": "Stop the loss of saved reports",
+      "body": ""
+    },
+    {
+      "id": "B002",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": "P1",
+      "recurring": false,
+      "dependencies": [],
+      "title": "Restore the session after a page reload",
+      "body": ""
+    },
+    {
+      "id": "B003",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": "P2",
+      "recurring": false,
+      "dependencies": [],
+      "title": "Align the export button",
+      "body": ""
+    },
+    {
+      "id": "B004",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Correct the page title",
+      "body": ""
+    },
+    {
+      "id": "B005",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": "P1",
+      "recurring": false,
+      "dependencies": [
+        {
+          "reference": "B002",
+          "id": "B002",
+          "repositoryUrl": null
+        }
+      ],
+      "title": "Keep the filter in the session",
+      "body": ""
+    }
+  ]
+}

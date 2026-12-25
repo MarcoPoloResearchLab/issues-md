@@ -1,0 +1,349 @@
+{
+  "specification": "https://issues.mprlab.com/issues-md-format.md",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "copyright": "Copyright (c) 2025-2026 Marco Polo Research Lab LLC",
+  "valid": [
+    {
+      "document": "valid/minimal.md",
+      "issues": "valid/minimal.json",
+      "subject": "A document without a title line and with one section"
+    },
+    {
+      "document": "valid/sections.md",
+      "issues": "valid/sections.json",
+      "subject": "Omitted sections, another section order, subheadings, and other Markdown text"
+    },
+    {
+      "document": "valid/identifiers.md",
+      "issues": "valid/identifiers.json",
+      "subject": "The first and the last identifier, and the letter of each section"
+    },
+    {
+      "document": "valid/statuses.md",
+      "issues": "valid/statuses.json",
+      "subject": "Each status"
+    },
+    {
+      "document": "valid/priorities.md",
+      "issues": "valid/priorities.json",
+      "subject": "Each priority, an absent priority, and a priority with a dependency"
+    },
+    {
+      "document": "valid/dependencies.md",
+      "issues": "valid/dependencies.json",
+      "subject": "Local references, whitespace around a reference, and a recurring reference"
+    },
+    {
+      "document": "valid/repositories.md",
+      "issues": "valid/repositories.json",
+      "subject": "References with an alias and with a URL"
+    },
+    {
+      "document": "valid/blocked.md",
+      "issues": "valid/blocked.json",
+      "subject": "A blocked issue with a reason after other body text, and one with only a reason"
+    },
+    {
+      "document": "valid/recurring.md",
+      "issues": "valid/recurring.json",
+      "subject": "The recurring suffix, its lowercase form, and the Recurring subheading"
+    },
+    {
+      "document": "valid/titles.md",
+      "issues": "valid/titles.json",
+      "subject": "The end of the title and the start of the body on the entry line"
+    },
+    {
+      "document": "valid/bodies.md",
+      "issues": "valid/bodies.json",
+      "subject": "Labels, blank lines, and lists in the body"
+    },
+    {
+      "document": "valid/code-fences.md",
+      "issues": "valid/code-fences.json",
+      "subject": "Headings, entries, and declarations inside a code fence"
+    }
+  ],
+  "invalid": [
+    {
+      "document": "invalid/unknown-section.md",
+      "subject": "A section with another name",
+      "defects": [
+        {
+          "line": 6,
+          "code": "issue_document.section_unknown",
+          "rule": "A level-2 heading with another name is invalid."
+        }
+      ]
+    },
+    {
+      "document": "invalid/entry-before-section.md",
+      "subject": "An issue entry before the first section",
+      "defects": [
+        {
+          "line": 3,
+          "code": "issue_document.entry_outside_section",
+          "rule": "An issue entry before the first section is invalid."
+        }
+      ]
+    },
+    {
+      "document": "invalid/malformed-entries.md",
+      "subject": "Checklist items without the shape of an entry",
+      "defects": [
+        {
+          "line": 4,
+          "code": "issue_document.entry_malformed",
+          "rule": "A top-level checklist item in a section that does not have this shape is invalid."
+        },
+        {
+          "line": 5,
+          "code": "issue_document.entry_malformed",
+          "rule": "A top-level checklist item in a section that does not have this shape is invalid."
+        },
+        {
+          "line": 6,
+          "code": "issue_document.entry_malformed",
+          "rule": "A top-level checklist item in a section that does not have this shape is invalid."
+        }
+      ]
+    },
+    {
+      "document": "invalid/open-code-fence.md",
+      "subject": "A code fence without its end",
+      "defects": [
+        {
+          "line": 5,
+          "code": "issue_document.code_fence_open",
+          "rule": "Close each code fence."
+        }
+      ]
+    },
+    {
+      "document": "invalid/unknown-status.md",
+      "subject": "A status marker that the format does not define",
+      "defects": [
+        {
+          "line": 4,
+          "code": "issue_document.status_invalid",
+          "rule": "`[ ]` means open (unresolved), `[-]` means taken (actively being worked, but still unresolved), `[!]` means blocked (unresolved), `[x]` means closed (resolved)."
+        }
+      ]
+    },
+    {
+      "document": "invalid/missing-titles.md",
+      "subject": "Entries without a title",
+      "defects": [
+        {
+          "line": 4,
+          "code": "issue_document.title_missing",
+          "rule": "The title is required."
+        },
+        {
+          "line": 5,
+          "code": "issue_document.title_missing",
+          "rule": "The title is required."
+        }
+      ]
+    },
+    {
+      "document": "invalid/missing-identifier.md",
+      "subject": "An entry with an empty identifier",
+      "defects": [
+        {
+          "line": 4,
+          "code": "issue_document.id_missing",
+          "rule": "The external ID is required."
+        }
+      ]
+    },
+    {
+      "document": "invalid/invalid-identifiers.md",
+      "subject": "Identifiers with another syntax",
+      "defects": [
+        {
+          "line": 4,
+          "code": "issue_document.id_invalid",
+          "rule": "An identifier with a repository prefix (for example `IM-042`) is invalid."
+        },
+        {
+          "line": 5,
+          "code": "issue_document.id_invalid",
+          "rule": "Use three digits (`001`-`999`) per section"
+        },
+        {
+          "line": 6,
+          "code": "issue_document.id_invalid",
+          "rule": "Use three digits (`001`-`999`) per section"
+        },
+        {
+          "line": 7,
+          "code": "issue_document.id_invalid",
+          "rule": "Use three digits (`001`-`999`) per section"
+        },
+        {
+          "line": 8,
+          "code": "issue_document.id_invalid",
+          "rule": "Reject qualified entry IDs such as `[B001@TAuth]`."
+        },
+        {
+          "line": 11,
+          "code": "issue_document.id_invalid",
+          "rule": "Format: `<SectionLetter><SequenceNumber>[R]` with no repo prefix."
+        }
+      ]
+    },
+    {
+      "document": "invalid/identifier-of-another-section.md",
+      "subject": "An identifier with the letter of another section",
+      "defects": [
+        {
+          "line": 4,
+          "code": "issue_document.id_section_mismatch",
+          "rule": "Identifiers must match the section they appear in."
+        }
+      ]
+    },
+    {
+      "document": "invalid/duplicate-identifiers.md",
+      "subject": "The same identifier for two entries",
+      "defects": [
+        {
+          "line": 5,
+          "code": "issue_document.id_duplicate",
+          "rule": "Each identifier MUST be unique in the document."
+        },
+        {
+          "line": 11,
+          "code": "issue_document.id_duplicate",
+          "rule": "Each identifier MUST be unique in the document."
+        }
+      ]
+    },
+    {
+      "document": "invalid/invalid-priority.md",
+      "subject": "A priority outside the range",
+      "defects": [
+        {
+          "line": 4,
+          "code": "issue_document.metadata_invalid",
+          "rule": "Priority uses `(P0)` through `(P2)` immediately after the ID."
+        }
+      ]
+    },
+    {
+      "document": "invalid/invalid-references.md",
+      "subject": "Dependency references with another syntax",
+      "defects": [
+        {
+          "line": 4,
+          "code": "issue_document.metadata_invalid",
+          "rule": "Reject whitespace inside a reference."
+        },
+        {
+          "line": 5,
+          "code": "issue_document.metadata_invalid",
+          "rule": "Use a section letter, three digits from `001` through `999`, and an optional recurring suffix for `ID`."
+        },
+        {
+          "line": 6,
+          "code": "issue_document.metadata_invalid",
+          "rule": "Use an absolute URL with the exact scheme `https://` and a nonempty host."
+        },
+        {
+          "line": 7,
+          "code": "issue_document.metadata_invalid",
+          "rule": "Include at least two nonempty path segments for the namespace and repository."
+        },
+        {
+          "line": 8,
+          "code": "issue_document.metadata_invalid",
+          "rule": "Reject `.` and `..` segments, trailing slashes, and empty segments."
+        },
+        {
+          "line": 9,
+          "code": "issue_document.metadata_invalid",
+          "rule": "Reject `.` and `..` segments, trailing slashes, and empty segments."
+        },
+        {
+          "line": 10,
+          "code": "issue_document.metadata_invalid",
+          "rule": "Reject credentials, query strings, fragments, percent escapes, and backslashes."
+        }
+      ]
+    },
+    {
+      "document": "invalid/unresolved-or-repeated-references.md",
+      "subject": "Undeclared aliases and duplicate references",
+      "defects": [
+        {
+          "line": 6,
+          "code": "issue_document.dependencies_invalid",
+          "rule": "Reject undeclared aliases."
+        },
+        {
+          "line": 7,
+          "code": "issue_document.metadata_invalid",
+          "rule": "Reject duplicate references in one dependency list, including equivalent alias and explicit URL forms."
+        },
+        {
+          "line": 8,
+          "code": "issue_document.dependencies_invalid",
+          "rule": "Reject duplicate references in one dependency list, including equivalent alias and explicit URL forms."
+        }
+      ]
+    },
+    {
+      "document": "invalid/invalid-declarations.md",
+      "subject": "Repository declarations that violate a rule",
+      "defects": [
+        {
+          "line": 4,
+          "code": "issue_document.repository_alias_invalid",
+          "rule": "Reject duplicate alias declarations, including names that differ only in letter case."
+        },
+        {
+          "line": 5,
+          "code": "issue_document.repository_alias_invalid",
+          "rule": "Start an alias with an ASCII letter."
+        },
+        {
+          "line": 6,
+          "code": "issue_document.repository_alias_invalid",
+          "rule": "Use an absolute URL with the exact scheme `https://` and a nonempty host."
+        },
+        {
+          "line": 7,
+          "code": "issue_document.repository_alias_invalid",
+          "rule": "Use `[repo:ALIAS]: URL` on one line."
+        },
+        {
+          "line": 10,
+          "code": "issue_document.repository_alias_invalid",
+          "rule": "Reject top-level declarations after the first level-2 section."
+        }
+      ]
+    },
+    {
+      "document": "invalid/blocked-without-reason.md",
+      "subject": "Blocked issues without a reason",
+      "defects": [
+        {
+          "line": 4,
+          "code": "issue_document.blocked_reason_missing",
+          "rule": "Blocked issues (`[!]`) MUST include a short explanation in the body (at minimum one indented line starting with `Blocked:`)."
+        },
+        {
+          "line": 5,
+          "code": "issue_document.blocked_reason_missing",
+          "rule": "Blocked issues (`[!]`) MUST include a short explanation in the body (at minimum one indented line starting with `Blocked:`)."
+        },
+        {
+          "line": 7,
+          "code": "issue_document.blocked_reason_missing",
+          "rule": "Blocked issues (`[!]`) MUST include a short explanation in the body (at minimum one indented line starting with `Blocked:`)."
+        }
+      ]
+    }
+  ]
+}

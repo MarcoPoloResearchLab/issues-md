@@ -1,0 +1,64 @@
+{
+  "issues": [
+    {
+      "id": "B001",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Restore the session after a page reload",
+      "body": ""
+    },
+    {
+      "id": "B999",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Keep the filter after a page reload",
+      "body": ""
+    },
+    {
+      "id": "I010",
+      "section": "Improvements",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the time of the last sign-in",
+      "body": ""
+    },
+    {
+      "id": "M100",
+      "section": "Maintenance",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Update the dependencies",
+      "body": ""
+    },
+    {
+      "id": "F001",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Export the report as CSV",
+      "body": ""
+    },
+    {
+      "id": "P001",
+      "section": "Planning",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Decide if the product needs single sign-on",
+      "body": ""
+    }
+  ]
+}

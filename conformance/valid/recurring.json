@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "id": "M001R",
+      "section": "Maintenance",
+      "status": "open",
+      "priority": null,
+      "recurring": true,
+      "dependencies": [],
+      "title": "Update the dependencies",
+      "body": ""
+    },
+    {
+      "id": "M002R",
+      "section": "Maintenance",
+      "status": "open",
+      "priority": null,
+      "recurring": true,
+      "dependencies": [],
+      "title": "Restore the latest backup",
+      "body": ""
+    },
+    {
+      "id": "M003",
+      "section": "Maintenance",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Remove the old log files",
+      "body": ""
+    },
+    {
+      "id": "M004R",
+      "section": "Maintenance",
+      "status": "open",
+      "priority": null,
+      "recurring": true,
+      "dependencies": [],
+      "title": "Renew the certificates",
+      "body": ""
+    },
+    {
+      "id": "M005R",
+      "section": "Maintenance",
+      "status": "open",
+      "priority": null,
+      "recurring": true,
+      "dependencies": [],
+      "title": "Examine the access rights",
+      "body": ""
+    }
+  ]
+}

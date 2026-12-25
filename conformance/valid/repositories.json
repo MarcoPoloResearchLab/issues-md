@@ -1,0 +1,115 @@
+{
+  "issues": [
+    {
+      "id": "F001",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [
+        {
+          "reference": "B001@Billing",
+          "id": "B001",
+          "repositoryUrl": "https://github.com/example/billing"
+        }
+      ],
+      "title": "Show the invoices",
+      "body": ""
+    },
+    {
+      "id": "F002",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [
+        {
+          "reference": "B001@billing",
+          "id": "B001",
+          "repositoryUrl": "https://github.com/example/billing"
+        }
+      ],
+      "title": "Show the credit notes",
+      "body": ""
+    },
+    {
+      "id": "F003",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [
+        {
+          "reference": "F007@shared.tools_2-a",
+          "id": "F007",
+          "repositoryUrl": "https://git.example/team/subgroup/shared-tools"
+        }
+      ],
+      "title": "Use the shared table",
+      "body": ""
+    },
+    {
+      "id": "F004",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [
+        {
+          "reference": "I002@https://github.com/example/reports",
+          "id": "I002",
+          "repositoryUrl": "https://github.com/example/reports"
+        }
+      ],
+      "title": "Show the monthly report",
+      "body": ""
+    },
+    {
+      "id": "F005",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [
+        {
+          "reference": "I002@https://github.com/example/Reports.git",
+          "id": "I002",
+          "repositoryUrl": "https://github.com/example/Reports.git"
+        }
+      ],
+      "title": "Show the yearly report",
+      "body": ""
+    },
+    {
+      "id": "F006",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [
+        {
+          "reference": "B001",
+          "id": "B001",
+          "repositoryUrl": null
+        },
+        {
+          "reference": "B001@Billing",
+          "id": "B001",
+          "repositoryUrl": "https://github.com/example/billing"
+        }
+      ],
+      "title": "Show the payment errors",
+      "body": ""
+    },
+    {
+      "id": "B001",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the correct currency",
+      "body": ""
+    }
+  ]
+}

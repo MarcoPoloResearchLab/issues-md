@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "id": "I001",
+      "section": "Improvements",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the export time",
+      "body": "Use the time zone of the user."
+    },
+    {
+      "id": "I002",
+      "section": "Improvements",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the export size.",
+      "body": "Use megabytes for a large file."
+    },
+    {
+      "id": "I003",
+      "section": "Improvements",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Can the page load faster?",
+      "body": "Measure the first render."
+    },
+    {
+      "id": "I004",
+      "section": "Improvements",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Update the library to version 2.4.1 for all users",
+      "body": ""
+    },
+    {
+      "id": "I005",
+      "section": "Improvements",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show e-mail. Then link",
+      "body": "The separator ends the title."
+    }
+  ]
+}

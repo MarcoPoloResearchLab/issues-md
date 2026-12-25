@@ -1,0 +1,34 @@
+{
+  "issues": [
+    {
+      "id": "F001",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Export the report as CSV",
+      "body": ""
+    },
+    {
+      "id": "F002",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Export the report as JSON",
+      "body": ""
+    },
+    {
+      "id": "I001",
+      "section": "Improvements",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the time of the last export",
+      "body": ""
+    }
+  ]
+}
