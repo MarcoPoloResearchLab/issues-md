@@ -17,6 +17,33 @@ can read and change.
   one of these words is a requirement, unless it states a recommendation or an
   option.
 
+## How to write an issue
+
+Open the file in a text editor. Add a line below the section that fits:
+
+```markdown
+## BugFixes
+- [ ] [B001] Show an error after a wrong password
+  The page stays empty, and the user does not know why.
+```
+
+- `[ ]` is an open issue. Write `[-]` when somebody works on it, `[!]` when it is
+  blocked, and `[x]` when it is closed. Give the reason for a blocked issue on a
+  line that starts with `Blocked:`.
+- `B001` is the ID. Its letter is the first letter of the section. Use the next
+  free number.
+- The text after the ID is the title.
+- More details are optional. Put them below the title, and indent them by two
+  spaces.
+
+You do not need to count spaces. A tool also reads `##Bug fixes` and
+`* [][b001]Show an error`, because the meaning is clear.
+[Handwritten forms](#handwritten-forms) lists such forms. When the meaning is not
+clear, a tool tells you what to change.
+
+The other sections contain the exact rules. You need them to write a tool, and not
+to write an issue.
+
 ## File location
 
 - A repository SHOULD keep its issues in one document with the name `ISSUES.md`
@@ -51,6 +78,9 @@ tools use.
   canonical form contains the five sections in this order.
 - A level-2 heading with another name is invalid.
 - An issue entry before the first section is invalid.
+- An indented issue entry needs an entry above it, which it belongs to as body
+  text. It is invalid after a heading, after a checklist item without an
+  identifier, or before the first section, because a reader can overlook it.
 - Other Markdown text can appear before the first issue of a section or a
   subheading. It is not part of an issue, and the canonical form has no place for
   it. A tool MUST NOT remove this text without a report.
@@ -76,10 +106,49 @@ Rules:
 - The external ID is required.
 - Priority and dependencies are optional and appear immediately after the ID.
 - The title is required. [Body text](#body-text) defines where it ends.
-- A top-level checklist item in a section that does not have this shape is
-  invalid.
+- A checklist item without an identifier at the start of a line in a section is
+  invalid. It can be an issue without an identifier, or body text without its
+  indentation.
 - Blocked issues (`[!]`) MUST include a short explanation in the body (at
   minimum one indented line starting with `Blocked:`).
+
+## Handwritten forms
+
+A person can type a heading or an entry in another form than the canonical form:
+
+| A person types | A tool reads |
+| --- | --- |
+| `##BugFixes` | `## BugFixes` |
+| `## Bug fixes:` | `## BugFixes` |
+| `* [ ] [B001] Title` | `- [ ] [B001] Title` |
+| `1. [ ] [B001] Title` | `- [ ] [B001] Title` |
+| `-[ ][B001]Title` | `- [ ] [B001] Title` |
+| `- [] [B001] Title` | `- [ ] [B001] Title` |
+| `- [X] [b001] (p1) Title` | `- [x] [B001] (P1) Title` |
+
+A tool MUST read these forms as the canonical form:
+
+- The space after the `#` characters can be absent before the name of a section, and
+  before `Recurring` in a subheading, when no other text follows the name. Other
+  text without this space is not a heading. For example, `##42 is the cause` is
+  body text.
+- Letter case, spaces, and punctuation in these names have no meaning. Text in
+  parentheses after the name is not part of it.
+- An entry can have the list marker `-`, `*`, or `+`, or a number with `.` or `)`.
+- The spaces between the parts of an entry can be absent, or there can be more of
+  them.
+- The brackets of an open status can be empty. The status can have spaces around
+  it.
+- The letters of a status, an identifier, a priority, and a dependency can be
+  lowercase or uppercase.
+- One whitespace character can come before a heading, an entry, or a repository
+  declaration. A tab, or two or more characters, are the indentation of body text.
+
+An entry in one of these forms has a status of one character or no character in the
+first brackets, and letters and a number in the second brackets. A line with other
+text in the brackets, for example a link, is not an entry. A line with a longer
+status and a valid identifier is an entry with an invalid status. A tool that
+rewrites an entry writes its canonical form.
 
 ## Identifiers
 
@@ -99,8 +168,7 @@ in the document. Numbers increment independently per section. Use three digits
 the next auto-number is the first free number from B001.
 A capital `R` suffix inside the identifier marks the entry as recurring
 (example: `[M001R]`). A separate `R` token after the identifier is invalid.
-Parsers accept lowercase `r` while reading and render uppercase `R` in
-canonical output.
+The canonical form has uppercase letters.
 Recurring entries represent standing or repeated work that should remain
 visible during cleanup. Scheduling, timers, and job IDs are outside the
 ISSUES.md format.
@@ -125,7 +193,7 @@ B001@https://github.com/tyemirov/TAuth
 - Use `ID@ALIAS` for a declared repository alias.
 - Use `ID@URL` for an explicit repository URL.
 - Use a section letter, three digits from `001` through `999`, and an optional recurring suffix for `ID`.
-- Accept lowercase `r` as the recurring suffix. Emit uppercase `R` in canonical output.
+- Accept lowercase letters. Emit uppercase letters in canonical output.
 - Separate references with commas inside braces, for example `{B002,F005@TAuth}`.
 - Permit whitespace around each reference. Reject whitespace inside a reference.
 - Keep issue entry IDs local, for example `[B001]`. Reject qualified entry IDs such as `[B001@TAuth]`.
@@ -143,7 +211,7 @@ Declare each alias before the first level-2 section:
 - [ ] [F001] {B002,F005@TAuth} Add authenticated issue access
 ```
 
-- Start each declaration at the first column with the exact prefix `[repo:`.
+- Start each declaration with the exact prefix `[repo:`.
 - Use `[repo:ALIAS]: URL` on one line. Permit whitespace after the colon.
 - Start an alias with an ASCII letter. Permit ASCII letters, digits, `.`, `_`, and `-` after that letter.
 - Compare alias names without letter case. Preserve their spelling when possible.
@@ -191,9 +259,11 @@ These operations do not add fields or markers to the reference syntax.
   whitespace or the end of the line. Then they belong to the body. The text after
   the title belongs to the body.
 - A tool can add or omit the final period of a title.
-- Additional body lines may follow on subsequent lines; indent by two spaces
-  to keep them attached to the issue.
-- Fenced code blocks are allowed in the body; indent them by two spaces as well.
+- Additional body lines may follow on subsequent lines. Each body line SHOULD
+  have an indentation of two spaces, and the canonical form uses it. A tool also
+  reads lines with another indentation, or with none, as body text.
+- Fenced code blocks are allowed in the body. They SHOULD have the same
+  indentation.
 - Structured issue bodies should use plain labels rather than Markdown
   headings. The canonical labels are `Goal:`, `Requirements:`,
   `Deliverables:`, `Validation:`, and `Blocked:`.
@@ -229,11 +299,49 @@ These operations do not add fields or markers to the reference syntax.
   Blocked: waiting on upstream API credentials.
 ````
 
+## Markdown syntax
+
+This section is for the authors of tools. An ISSUES.md document is a Markdown
+document. Version 0.31.2 of the
+[CommonMark specification](https://spec.commonmark.org/0.31.2/) defines these
+parts of it:
+
+| Part of this format | Section of CommonMark |
+| --- | --- |
+| Heading | 4.2, ATX headings |
+| Code fence | 4.5, Fenced code blocks |
+| Issue entry | 5.2, List items |
+
+A tool reads these parts line by line. The other Markdown syntax does not change
+which issues a document contains. The format has these differences from CommonMark:
+
+- [Handwritten forms](#handwritten-forms) permits headings and entries that
+  CommonMark reads as text.
+- A heading or an entry after two or more whitespace characters, or after a tab, is
+  body text or other Markdown text. CommonMark permits an indentation of three
+  spaces.
+- Text with a line of `-` or `=` characters below it is not a heading of this
+  format. A line that contains only `#` characters is also not a heading.
+- An item of an ordered list is an entry only when it has a status and an
+  identifier. A checklist item without an identifier starts with `-`, `*`, or `+`.
+- A code fence can have any indentation. Only its closing fence ends it. The end
+  of a list item or a quotation does not end it.
+- A fence on the line of a list marker or a quotation marker is not a code fence.
+- Only a code fence hides headings, issue entries, and declarations. An HTML block
+  or an HTML comment does not hide them.
+- Text at the first column after an issue belongs to the body of that issue. The
+  next section heading, subheading, or issue entry ends the body.
+- A line ends with a line feed, or with a carriage return and a line feed. A
+  carriage return without a line feed does not end a line.
+- [Repository declarations](#repository-declarations) defines the syntax of a
+  declaration completely. CommonMark reads most declarations as link reference
+  definitions.
+
 ## Requirements for tools
 
 - A tool MUST report the line or the issue of each defect. It SHOULD distinguish
   an entry that it cannot read from an entry that it can read but that violates a
-  rule.
+  rule. It SHOULD tell the user what to change.
 - A tool MUST NOT silently drop an entry that violates a rule.
 - A tool that changes a document MUST reject an invalid change before it writes
   the document. It MUST preserve the repository declarations and each
@@ -284,7 +392,7 @@ The examples use these codes. A tool MAY use other codes and messages.
 | `issue_document.repository_alias_invalid` | A repository declaration is invalid. |
 | `issue_document.section_unknown` | A level-2 heading is not the name of a section. |
 | `issue_document.entry_outside_section` | An issue entry comes before the first section. |
-| `issue_document.entry_malformed` | A top-level checklist item does not have the shape of an issue entry. |
+| `issue_document.entry_malformed` | A checklist item has no identifier, or an indented entry has no issue before it. |
 | `issue_document.code_fence_open` | A code fence is not closed. The line is the start of the fence. |
 | `issue_document.status_invalid` | The status marker is unknown. |
 | `issue_document.id_missing` | The brackets of the identifier are empty. |
@@ -309,6 +417,7 @@ These conventions belong to the MPR Lab tools. They are not rules of the format.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-25 | Added the handwritten forms, short instructions to write an issue, and the Markdown syntax with its differences from CommonMark. An indented entry without an issue before it is invalid. The indentation of body text is a recommendation. |
 | 2026-12-25 | Added the conformance examples and their codes. No rule for a document changed. |
 | 2026-12-24 | One specification replaced two older texts. It recommends the file location, requires unique identifiers, defines the end of a title, permits other Markdown text in a section, and contains the requirements for tools. The license is CC BY 4.0. |
 | 2026-09-07 | Added references to issues in other repositories, and repository declarations. |

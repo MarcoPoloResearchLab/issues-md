@@ -62,15 +62,45 @@
       "document": "valid/code-fences.md",
       "issues": "valid/code-fences.json",
       "subject": "Headings, entries, and declarations inside a code fence"
+    },
+    {
+      "document": "valid/handwritten-forms.md",
+      "issues": "valid/handwritten-forms.json",
+      "subject": "Headings and entries in the forms that people type"
+    },
+    {
+      "document": "valid/headings.md",
+      "issues": "valid/headings.json",
+      "subject": "Lines that are not headings, and the end of the Recurring subheading"
+    },
+    {
+      "document": "valid/code-fence-lines.md",
+      "issues": "valid/code-fence-lines.json",
+      "subject": "A code span of three backticks, a fence line with text, and the indentation of a code fence"
+    },
+    {
+      "document": "valid/markdown-blocks.md",
+      "issues": "valid/markdown-blocks.json",
+      "subject": "An indented declaration, text at the first column, an HTML comment, a quotation, and a nested checklist"
+    },
+    {
+      "document": "valid/line-endings.md",
+      "issues": "valid/line-endings.json",
+      "subject": "Lines that end with a carriage return and a line feed, and a carriage return inside a line"
     }
   ],
   "invalid": [
     {
       "document": "invalid/unknown-section.md",
-      "subject": "A section with another name",
+      "subject": "Sections with another name",
       "defects": [
         {
           "line": 6,
+          "code": "issue_document.section_unknown",
+          "rule": "A level-2 heading with another name is invalid."
+        },
+        {
+          "line": 8,
           "code": "issue_document.section_unknown",
           "rule": "A level-2 heading with another name is invalid."
         }
@@ -89,22 +119,53 @@
     },
     {
       "document": "invalid/malformed-entries.md",
-      "subject": "Checklist items without the shape of an entry",
+      "subject": "Checklist items without an identifier",
       "defects": [
         {
           "line": 4,
           "code": "issue_document.entry_malformed",
-          "rule": "A top-level checklist item in a section that does not have this shape is invalid."
+          "rule": "A checklist item without an identifier at the start of a line in a section is invalid."
         },
         {
           "line": 5,
           "code": "issue_document.entry_malformed",
-          "rule": "A top-level checklist item in a section that does not have this shape is invalid."
+          "rule": "A checklist item without an identifier at the start of a line in a section is invalid."
+        }
+      ]
+    },
+    {
+      "document": "invalid/indented-entries.md",
+      "subject": "Indented entries without an issue before them",
+      "defects": [
+        {
+          "line": 3,
+          "code": "issue_document.entry_malformed",
+          "rule": "It is invalid after a heading, after a checklist item without an identifier, or before the first section"
         },
         {
           "line": 6,
           "code": "issue_document.entry_malformed",
-          "rule": "A top-level checklist item in a section that does not have this shape is invalid."
+          "rule": "It is invalid after a heading, after a checklist item without an identifier, or before the first section"
+        },
+        {
+          "line": 7,
+          "code": "issue_document.entry_malformed",
+          "rule": "It is invalid after a heading, after a checklist item without an identifier, or before the first section"
+        },
+        {
+          "line": 10,
+          "code": "issue_document.entry_malformed",
+          "rule": "It is invalid after a heading, after a checklist item without an identifier, or before the first section"
+        },
+        {
+          "line": 12,
+          "code": "issue_document.entry_malformed",
+          "rule": "A checklist item without an identifier at the start of a line in a section is invalid."
+        },
+        {
+          "line": 13,
+          "code": "issue_document.entry_malformed",
+          "rule": "It is invalid after a heading, after a checklist item without an identifier, or before the first section"
         }
       ]
     },
@@ -114,6 +175,17 @@
       "defects": [
         {
           "line": 5,
+          "code": "issue_document.code_fence_open",
+          "rule": "Close each code fence."
+        }
+      ]
+    },
+    {
+      "document": "invalid/code-fence-on-a-list-marker.md",
+      "subject": "A code fence on the line of a list marker, so that its last line opens a code fence",
+      "defects": [
+        {
+          "line": 7,
           "code": "issue_document.code_fence_open",
           "rule": "Close each code fence."
         }

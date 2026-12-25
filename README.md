@@ -15,7 +15,8 @@ dependencies, and checks.
 ```
 
 The first line contains the status, the ID, the priority, the issue that must be
-closed first, and the title.
+closed first, and the title. You do not need exact spaces. The specification
+starts with [short instructions](issues-md-format.md#how-to-write-an-issue).
 
 ## Start
 

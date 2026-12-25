@@ -1,0 +1,135 @@
+{
+  "issues": [
+    {
+      "id": "B001",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show an error after a wrong password",
+      "body": ""
+    },
+    {
+      "id": "B002",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Keep the filter after a page reload",
+      "body": "The filter is empty."
+    },
+    {
+      "id": "B003",
+      "section": "BugFixes",
+      "status": "closed",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Align the export button",
+      "body": ""
+    },
+    {
+      "id": "B004",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Correct the page title",
+      "body": ""
+    },
+    {
+      "id": "B005",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the number of rows",
+      "body": ""
+    },
+    {
+      "id": "B006",
+      "section": "BugFixes",
+      "status": "taken",
+      "priority": "P1",
+      "recurring": false,
+      "dependencies": [
+        {
+          "reference": "B001",
+          "id": "B001",
+          "repositoryUrl": null
+        },
+        {
+          "reference": "B001@Billing",
+          "id": "B001",
+          "repositoryUrl": "https://github.com/example/billing"
+        }
+      ],
+      "title": "Show the number of columns",
+      "body": ""
+    },
+    {
+      "id": "B007",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the number of pages",
+      "body": ""
+    },
+    {
+      "id": "B008",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the size of the file",
+      "body": ""
+    },
+    {
+      "id": "B009R",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": true,
+      "dependencies": [],
+      "title": "Check the links",
+      "body": ""
+    },
+    {
+      "id": "I001",
+      "section": "Improvements",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the time of the last export",
+      "body": ""
+    },
+    {
+      "id": "F001",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Export the report as CSV",
+      "body": ""
+    },
+    {
+      "id": "F002R",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": true,
+      "dependencies": [],
+      "title": "Export the monthly report",
+      "body": ""
+    }
+  ]
+}

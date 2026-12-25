@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "id": "B001",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the result of the check",
+      "body": "```make check``` is a code span, not a code fence."
+    },
+    {
+      "id": "B002",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Keep a fence line with text in the code",
+      "body": "```text\n```bash\n- [ ] [B003] This is not an issue\n```"
+    },
+    {
+      "id": "B003",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Permit each indentation of a code fence",
+      "body": "- Run the check:\n\n    ```bash\n    make check\n    ```"
+    },
+    {
+      "id": "B004",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Keep text at the first column in the code",
+      "body": "```text\n- [ ] [B005] This is not an issue\n```"
+    },
+    {
+      "id": "B005",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Permit a backtick after the tildes",
+      "body": "~~~ `text`\n## Features\n~~~"
+    }
+  ]
+}

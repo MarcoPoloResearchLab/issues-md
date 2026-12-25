@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "id": "B001",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the number of the issue",
+      "body": "The next lines are not headings.\n##42 describes the cause.\n###Export\n####### Features\n##"
+    },
+    {
+      "id": "B002",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Keep a heading with an underline in the body",
+      "body": "Features\n--------\n## Features"
+    },
+    {
+      "id": "B003",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Keep a heading of level 1 in the body",
+      "body": "# Notes"
+    },
+    {
+      "id": "B004R",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": true,
+      "dependencies": [],
+      "title": "Check the links",
+      "body": ""
+    },
+    {
+      "id": "B005",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "End the recurring issues with another subheading",
+      "body": ""
+    }
+  ]
+}

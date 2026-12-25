@@ -1,0 +1,60 @@
+{
+  "issues": [
+    {
+      "id": "B001",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Keep text at the first column in the body",
+      "body": "This text belongs to the issue above.\n\n- This list item also belongs to it.\n - [ ] This checklist item also belongs to it.\n1. [ ] This item of an ordered list also belongs to it.\n* [API] [guide](guide.md)\n###Recurring(job) returned an error"
+    },
+    {
+      "id": "B002",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Read the entries in an HTML comment",
+      "body": "<!--"
+    },
+    {
+      "id": "B003",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "This is an issue",
+      "body": "-->"
+    },
+    {
+      "id": "B004",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Keep a quotation in the body",
+      "body": "> ## Features\n> - [ ] [F001] This is not an issue\n> ```"
+    },
+    {
+      "id": "B005",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [
+        {
+          "reference": "B001@Billing",
+          "id": "B001",
+          "repositoryUrl": "https://github.com/example/billing"
+        }
+      ],
+      "title": "Keep a nested checklist in the body",
+      "body": "- [ ] [B006] This is not an issue"
+    }
+  ]
+}

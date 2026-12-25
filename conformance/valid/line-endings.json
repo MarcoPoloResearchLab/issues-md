@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "id": "B001",
+      "section": "BugFixes",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Read a carriage return and a line feed",
+      "body": "This carriage return\r- [ ] [B002] does not end the line.\n```text\n## Features\n```"
+    },
+    {
+      "id": "F001",
+      "section": "Features",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Export the report as CSV",
+      "body": ""
+    }
+  ]
+}
