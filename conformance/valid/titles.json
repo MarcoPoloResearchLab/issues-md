@@ -49,6 +49,36 @@
       "dependencies": [],
       "title": "Show e-mail. Then link",
       "body": "The separator ends the title."
+    },
+    {
+      "id": "I006",
+      "section": "Improvements",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Rename the button \"Save as...\"",
+      "body": "Use the same name in the menu."
+    },
+    {
+      "id": "I007",
+      "section": "Improvements",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Shorten the export (it has too many columns.)",
+      "body": ""
+    },
+    {
+      "id": "I008",
+      "section": "Improvements",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "Show the message \"Try again!\"",
+      "body": "Show it for five seconds."
     }
   ]
 }

@@ -46,7 +46,7 @@
     {
       "document": "valid/recurring.md",
       "issues": "valid/recurring.json",
-      "subject": "The recurring suffix, its lowercase form, and the Recurring subheading"
+      "subject": "The recurring suffix, its lowercase form, a title that starts with R, and the Recurring subheading"
     },
     {
       "document": "valid/titles.md",

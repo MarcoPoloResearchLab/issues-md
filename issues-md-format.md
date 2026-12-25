@@ -167,7 +167,7 @@ in the document. Numbers increment independently per section. Use three digits
 (`001`-`999`) per section; after a section reaches its max (example: after B999),
 the next auto-number is the first free number from B001.
 A capital `R` suffix inside the identifier marks the entry as recurring
-(example: `[M001R]`). A separate `R` token after the identifier is invalid.
+(example: `[M001R]`). An `R` after the brackets is part of the title.
 The canonical form has uppercase letters.
 Recurring entries represent standing or repeated work that should remain
 visible during cleanup. Scheduling, timers, and job IDs are outside the
@@ -256,7 +256,7 @@ These operations do not add fields or markers to the reference syntax.
 - On an entry line without this separator, the title ends after the first `.`,
   `!`, or `?` that precedes whitespace or the end of the line. The characters
   `"`, `'`, `)`, `]`, `}`, and `»` can occur between that mark and the
-  whitespace or the end of the line. Then they belong to the body. The text after
+  whitespace or the end of the line. Then they belong to the title. The text after
   the title belongs to the body.
 - A tool can add or omit the final period of a title.
 - Additional body lines may follow on subsequent lines. Each body line SHOULD
@@ -417,6 +417,8 @@ These conventions belong to the MPR Lab tools. They are not rules of the format.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-25 | An `R` after the brackets of the identifier is part of the title. Before, the document called it invalid. |
+| 2026-12-25 | A quotation mark or a bracket that closes the title belongs to the title. Before, it belonged to the body. |
 | 2026-12-25 | Added the handwritten forms, short instructions to write an issue, and the Markdown syntax with its differences from CommonMark. An indented entry without an issue before it is invalid. The indentation of body text is a recommendation. |
 | 2026-12-25 | Added the conformance examples and their codes. No rule for a document changed. |
 | 2026-12-24 | One specification replaced two older texts. It recommends the file location, requires unique identifiers, defines the end of a title, permits other Markdown text in a section, and contains the requirements for tools. The license is CC BY 4.0. |

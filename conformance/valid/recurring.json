@@ -31,6 +31,16 @@
       "body": ""
     },
     {
+      "id": "M006",
+      "section": "Maintenance",
+      "status": "open",
+      "priority": null,
+      "recurring": false,
+      "dependencies": [],
+      "title": "R scripts need the new version of the library",
+      "body": ""
+    },
+    {
       "id": "M004R",
       "section": "Maintenance",
       "status": "open",
